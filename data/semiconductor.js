@@ -54,7 +54,7 @@ window.SEMI_DATA = {
       slug: 'wli',
       name: 'White Light Interferometer (WLI)',
       fullName: 'White Light Interferometer (WLI)',
-      icon: '💡',
+      icon: 'WLI',
       principle: 'It utilizes the low-coherence properties of a broadband white light source. By splitting the light beam and analyzing the phase differences (constructive and destructive interference patterns) of returning light waves, it instantly maps nanometer-scale surface height variations and roughness without making physical contact.',
       whatItIs: 'A high-precision, non-contact 3D optical profile measuring instrument used to map microscopic surface topographies.',
       specs: [
@@ -90,7 +90,7 @@ window.SEMI_DATA = {
       slug: 'aoi',
       name: 'Automated Optical Inspection (AOI)',
       fullName: 'Automated Optical Inspection (AOI)',
-      icon: '🔍',
+      icon: 'AOI',
       principle: 'High-resolution cameras capture patterns across the substrate, utilizing structured light, autofocus, and line confocal technology. Advanced AI algorithms contrast these captures against a pristine reference database to flag macro-defects, scratches, contamination, and die shift/tilt variations.',
       whatItIs: 'A camera-based system used to rapidly detect cosmetic and structural defects on wafers and advanced packaging architectures (like CoWoS).',
       specs: [
@@ -126,7 +126,7 @@ window.SEMI_DATA = {
       slug: 'cd-sem',
       name: 'Scanning Electron Microscope (SEM / CD-SEM)',
       fullName: 'Scanning Electron Microscope (SEM / CD-SEM)',
-      icon: '🔬',
+      icon: 'SEM',
       principle: 'Operating within a high-vacuum chamber, an electron gun shapes and shoots a focused electron beam onto the wafer. A series of electromagnetic lenses focus the beam as it sweeps across the surface, liberating Secondary Electrons (SE) for high-resolution topography maps and Backscattered Electrons (BSE) for material contrast.',
       whatItIs: 'A nanoscale imaging tool that bypasses the physical diffraction limits of visible light to inspect ultra-fine 2D patterns and critical dimensions (CD).',
       specs: [
@@ -162,7 +162,7 @@ window.SEMI_DATA = {
       slug: 'afm',
       name: 'Atomic Force Microscope (AFM)',
       fullName: 'Atomic Force Microscope (AFM)',
-      icon: '📐',
+      icon: 'AFM',
       principle: 'Instead of utilizing lenses, it uses a highly sensitive microscopic probe attached to a flexible cantilever. Guided by a piezoelectric scanner, the probe gently "feels" the surface. A laser beam bounces off the back of the cantilever into a quadrant photodiode detector, capturing sub-nanometer deflections to map native surface roughness, cracks, or pits.',
       whatItIs: 'A scanning probe instrument capable of reconstructing true 3D surface profiles at atomic-scale resolution.',
       specs: [
@@ -197,7 +197,7 @@ window.SEMI_DATA = {
       slug: 'raman',
       name: 'Raman Spectrometer',
       fullName: 'Raman Spectrometer',
-      icon: '⚗️',
+      icon: 'RAMAN',
       principle: 'A laser interacts with molecular vibrations within the crystalline lattice, causing inelastic light scattering (the Raman Effect). The resulting shift in photon energy acts as a unique molecular fingerprint, allowing engineers to quantitatively measure element concentration and structural integrity.',
       whatItIs: 'An optical material analysis tool used to evaluate chemical composition, crystallinity, stress, and strain within semiconductor layers.',
       specs: [
@@ -232,7 +232,7 @@ window.SEMI_DATA = {
       slug: 'xray',
       name: 'X-ray Techniques (XRD & AXI)',
       fullName: 'X-ray Techniques (XRD & Automated X-ray Inspection / AXI)',
-      icon: '☢️',
+      icon: 'XRD',
       principle: 'For crystalline phases (XRD): An X-ray beam hits the sample at varying angles (2θ). When Bragg’s Law (nλ=2dsinθ) is satisfied, constructive interference yields intense diffraction peaks, mapping crystal phase fingerprints. For structural inspection (AXI/CT): X-rays penetrate dense metal architectures like Through-Silicon Vias (TSVs) or micro-bumps. While the source stays fixed, a 5-axis motorized stage rotates the specimen 360° to compile hundreds of 2D radiographs into a fully realized 3D Computed Tomography map to flag hidden internal voids or cracks.',
       whatItIs: 'Deep-penetrating radiation systems used to inspect crystalline phase orientation and internal/sub-surface structural integrity without altering the sample.',
       specs: [
@@ -271,8 +271,8 @@ window.SEMI_DATA = {
       slug: 'wafer-preparation',
       stepNumber: '01',
       title: 'Silicon Wafer Preparation',
-      shortDesc: 'From sand to perfect silicon — growing and slicing the foundation of all chips.',
-      image: 'real_wafer_1779418564747.png',
+      shortDesc: 'Refining quartz to electronic-grade silicon ingots, slicing, and polishing 300mm wafers.',
+      image: 'images/wafer-preparation.png',
       color: '#4f8ef7',
       overview: 'Silicon wafer preparation is the foundational first step of semiconductor manufacturing. Starting with metallurgical-grade silicon refined from quartz sand, the silicon is purified to electronic grade (99.9999999% purity) using the Siemens process or fluidized bed reactor. The purified polysilicon is then melted and grown into a perfect single-crystal ingot using the Czochralski (CZ) method. This ingot is sliced into ultra-thin wafers, lapped, etched, and polished to a mirror finish that serves as the substrate for all subsequent fabrication steps.',
       technicalDetail: `CRYSTAL GROWTH: The Czochralski process melts polysilicon in a quartz crucible at 1,420°C (above silicon's melting point of 1,414°C). A seed crystal is slowly rotated and pulled upward while the crucible rotates in the opposite direction. Crystal diameter is precisely controlled by adjusting pull rate (0.5-2 mm/min) and temperature, creating ingots up to 450mm (18") diameter.
@@ -310,7 +310,7 @@ CLEANING: Multi-step RCA clean removes organic and metallic contamination. SC-1 
       slug: 'oxidation',
       stepNumber: '02',
       title: 'Oxidation',
-      shortDesc: 'Growing a flawless glass insulating layer atom by atom on the silicon surface.',
+      shortDesc: 'Growing thermal silicon dioxide insulating layers on the silicon wafer surface.',
       image: null,
       color: '#67e8f9',
       overview: 'Thermal oxidation grows silicon dioxide (SiO₂) on the wafer surface by exposing silicon to high-temperature oxygen or steam. SiO₂ is one of silicon\'s most valuable properties — a near-perfect insulator that forms the gate dielectric in MOSFETs, field isolation, and passivation layers. The oxide grows by consuming silicon (54% of final oxide thickness is from Si consumption), creating an atomically abrupt Si/SiO₂ interface with very low interface state density critical for transistor performance.',
@@ -347,8 +347,8 @@ KEY METRICS: Oxide thickness uniformity <1% across wafer. Interface state densit
       slug: 'photolithography',
       stepNumber: '03',
       title: 'Photolithography',
-      shortDesc: 'Printing nanoscale circuit blueprints onto the wafer using light — the most critical process step.',
-      image: 'real_photolitho_1779418591399.png',
+      shortDesc: 'Transferring circuit patterns from photomasks onto photoresist using DUV and EUV light.',
+      image: 'images/photolithography.png',
       color: '#a855f7',
       overview: 'Photolithography is the patterning engine of semiconductor manufacturing — the step that determines how small transistors can be made and defines the performance of every chip. It transfers the circuit design from a quartz photomask onto the wafer\'s photoresist coating using light. Modern EUV (Extreme Ultraviolet) lithography at 13.5 nm wavelength enables features smaller than 5 nm. A single chip requires 50-100 separate lithography exposures, each aligned to the previous with sub-nanometer accuracy.',
       technicalDetail: `PHOTORESIST COATING: Spin coating deposits 50-200 nm thick photoresist at 1,000-6,000 rpm. Uniformity ±0.5 nm. Soft bake 85-115°C removes solvent. Chemically amplified resists (CAR) amplify pattern contrast.
@@ -389,8 +389,8 @@ INSPECTION: After litho, CD-SEM measures feature widths; overlay metrology check
       slug: 'etching',
       stepNumber: '04',
       title: 'Etching',
-      shortDesc: 'Precisely carving nanoscale 3D structures using plasma chemistry — chemistry meets physics.',
-      image: 'real_etching_1779418641999.png',
+      shortDesc: 'Selectively removing material with wet chemistry or plasma to form vertical 3D structures.',
+      image: 'images/etching.png',
       color: '#ef4444',
       overview: 'Etching selectively removes material in areas not protected by photoresist or hard mask, transferring the lithographic pattern into the underlying material. It is one of the most complex processes in semiconductor manufacturing — etching must be highly selective (removing target material but not the mask or adjacent layers), highly anisotropic (vertical sidewalls, not undercut), and extremely repeatable. Modern plasma etching achieves feature aspect ratios >50:1 for 3D NAND and <1nm sidewall roughness.',
       technicalDetail: `WET ETCHING: Chemical solutions dissolve material isotropically. Silicon: KOH, TMAH, or HF. Rate 1-10 μm/min. Oxide: HF or NH₄F. Rate 0.01-0.1 μm/min. Metal: H₃PO₄/HNO₃/CH₃COOH for Al. Used for: blanket removal, substrate cleaning, MEMS release.
@@ -430,8 +430,8 @@ KEY PARAMETERS: Selectivity (etch rate ratio target/mask), Anisotropy (vertical/
       slug: 'ion-implantation',
       stepNumber: '05',
       title: 'Ion Implantation',
-      shortDesc: 'Firing dopant ions at near-light-speed deep into silicon to engineer electrical properties.',
-      image: 'real_ion_implant_1779418669250.png',
+      shortDesc: 'Accelerating dopant ions into silicon to define P-type and N-type electrical regions.',
+      image: 'images/ion-implantation.png',
       color: '#f97316',
       overview: 'Ion implantation is the process that creates the active regions of transistors by introducing carefully controlled amounts of dopant atoms (boron, phosphorus, arsenic, indium) into specific regions of the silicon substrate. Unlike thermal diffusion, implantation provides precise control over dopant dose (10¹² to 10¹⁶ atoms/cm²) and depth profile by adjusting beam energy (10 to 500 keV). It is used to form source/drain regions, wells, halos, threshold voltage adjust implants, and channel stop implants — typically 20+ separate implant steps per chip.',
       technicalDetail: `ION SOURCE: Dopant gas (BF₃, PH₃, AsH₃) is ionized by electron bombardment or gas field ionization. Extraction voltage 5-40 kV. Ion current 1-100 mA (high current) or 1-100 μA (high energy).
@@ -470,8 +470,8 @@ POST-IMPLANT ANNEALING: Implant creates lattice damage (amorphous layer at high 
       slug: 'thin-film-deposition',
       stepNumber: '06',
       title: 'Thin Film Deposition',
-      shortDesc: 'Growing perfect crystalline and amorphous material layers, one atom at a time.',
-      image: 'real_deposition_1779418616958.png',
+      shortDesc: 'Depositing conductive, dielectric, and barrier thin films via PVD, CVD, and ALD.',
+      image: 'images/deposition.png',
       color: '#22c55e',
       overview: 'Thin film deposition adds new material layers with precise thickness, composition, and electrical properties. It encompasses multiple techniques: PVD (physical vapor deposition) for metals, CVD (chemical vapor deposition) for dielectrics and polysilicon, PECVD for lower-temperature dielectrics, and ALD (atomic layer deposition) for ultra-thin high-k gate dielectrics. Modern transistors contain 10+ material layers, each deposited to atomic precision. ALD can deposit a single monolayer per cycle, enabling <1 nm films with perfect conformality on high-aspect-ratio features.',
       technicalDetail: `PVD (SPUTTERING): Target material bombarded by high-energy Ar⁺ ions (500-1000V bias). Atoms ejected and deposit on wafer. Materials: Al, Cu, Ti, TiN, W, CoWP. Rate 1-100 nm/min at 200-400°C. Excellent metal deposition but poor step coverage in high-AR features.
@@ -491,7 +491,7 @@ EPI (EPITAXIAL GROWTH): CVD or MBE grows single-crystal silicon or SiGe on singl
         { step: 'In-situ Monitoring', desc: 'Quartz crystal microbalance or interferometry monitors thickness' },
         { step: 'Post-Dep Anneal', desc: 'Optional anneal improves film density, stress, and composition' },
         { step: 'Thickness Measurement', desc: 'Ellipsometry, XRR, or XRF measures thickness, density, composition' },
-        { step: 'Uniformity Check', dest: '49-point or 121-point wafer map verifies ±1% uniformity' },
+        { step: 'Uniformity Check', desc: '49-point or 121-point wafer map verifies ±1% uniformity' },
       ],
       inspectionTools: ['wli', 'xray', 'aoi'],
       companies: [],
@@ -509,7 +509,7 @@ EPI (EPITAXIAL GROWTH): CVD or MBE grows single-crystal silicon or SiGe on singl
       slug: 'cmp',
       stepNumber: '07',
       title: 'Chemical Mechanical Planarization',
-      shortDesc: 'Polishing the wafer to atomic flatness — essential for stacking 12+ metal layers.',
+      shortDesc: 'Planarizing wafer topography with chemical slurry and mechanical polishing between layers.',
       image: null,
       color: '#eab308',
       overview: 'Chemical Mechanical Planarization (CMP) is the process of achieving global planarization of the wafer surface between fabrication layers. As transistors and metal interconnect layers are added, the surface topography becomes increasingly non-flat. CMP uses a combination of chemical slurry (that softens or reacts with the material) and mechanical abrasion (from a polishing pad) to selectively remove high points and create a globally flat surface. Without CMP, depth-of-focus limitations in lithography would prevent successful patterning of upper layers.',
@@ -550,8 +550,8 @@ POST-CMP: Brush scrub cleaning removes slurry particles. Megasonic clean in dilu
       slug: 'metallization',
       stepNumber: '08',
       title: 'Metallization & Interconnects',
-      shortDesc: 'Wiring billions of transistors together with copper — 12 layers of nanoscale highways.',
-      image: 'real_metrology_1779418693534.png',
+      shortDesc: 'Building multi-layer copper and tungsten interconnect networks using dual-damascene processing.',
+      image: 'images/metrology.png',
       color: '#f59e0b',
       overview: 'Metallization creates the electrical wiring network that connects all transistors in an integrated circuit. Modern chips have 10-12 copper metal layers (interconnects) separated by insulating low-k dielectrics. These interconnects carry signals and power throughout the chip. The interconnect system is built using the dual damascene process — etching trenches and vias in the dielectric, then filling with copper and planarizing with CMP. Interconnect delay is now a greater performance limiter than transistor switching speed in advanced chips.',
       technicalDetail: `INTERCONNECT LAYERS: Local Interconnect (M0) above transistors — tungsten, 40-50nm pitch. Metal 1-2 (M1-M2) — copper, 50-90nm pitch, 30-50nm thick. Metal 3-8 — copper, 100-300nm pitch, 100-200nm thick. Upper metals (M9+) — power distribution, 500nm-several μm pitch, 200-500nm thick.
@@ -589,8 +589,8 @@ RESISTANCE TARGETS: Via resistance <10 Ω. Line resistance per unit length: M1 8
       slug: 'wafer-inspection',
       stepNumber: '09',
       title: 'Wafer Inspection & Metrology',
-      shortDesc: 'Hunting nanoscale defects across hundreds of square centimeters — zero tolerance at scale.',
-      image: 'real_metrology_1779418693534.png',
+      shortDesc: 'Detecting wafer defects and measuring critical dimensions, overlay, and film thickness.',
+      image: 'images/metrology.png',
       color: '#06b6d4',
       overview: 'Wafer inspection and metrology is the quality control backbone of semiconductor manufacturing. Performed after every critical process step, inspection finds defects (particles, scratches, pattern defects, voids) while metrology measures process parameters (CD, overlay, film thickness). A modern fab performs 800-1,200 inspection and metrology steps per wafer. KLA Corporation dominates this market, providing >70% of process control equipment. Without comprehensive inspection, yield falls and defective chips reach customers.',
       technicalDetail: `OPTICAL INSPECTION: Brightfield (pattern defects) and darkfield (particles, scratches) modes. KLA Puma 9000: 193 nm illumination, 30-40 nm PSL sensitivity. Die-to-die comparison algorithm finds pattern anomalies. Throughput 30-100 wafers/hour.
@@ -631,7 +631,7 @@ DEFECT REVIEW: After inspection, defect coordinates loaded into review SEM (KLA 
       slug: 'die-testing',
       stepNumber: '10',
       title: 'Electrical Die Testing (EDS)',
-      shortDesc: 'Probing each die with thousands of test patterns to sort working chips from defective ones.',
+      shortDesc: 'Probing each die on the wafer with automated test patterns to sort pass and fail bins.',
       image: null,
       color: '#8b5cf6',
       overview: 'Electrical Die Sorting (EDS) tests every individual die on the wafer before it is cut and packaged. Using automated test equipment (ATE) with a probe card contacting each die\'s bond pads, the system applies test stimuli and measures electrical responses against specifications. Dies passing all tests are marked for packaging; failing dies are marked for scrap. This prevents expensive packaging of defective dies. Modern EDS achieves 50-95% yield on mature processes, with wafer maps tracking each die\'s pass/fail status and speed bin.',
@@ -672,7 +672,7 @@ BINNING: Pass Bin: meets all specs. Speed Bin: sorted by max frequency (e.g., 3.
       slug: 'dicing',
       stepNumber: '11',
       title: 'Dicing & Die Separation',
-      shortDesc: 'Cutting the wafer into individual dies using diamond blades or laser ablation.',
+      shortDesc: 'Separating tested wafers into individual dies with diamond blades or stealth lasers.',
       image: null,
       color: '#ec4899',
       overview: 'After EDS testing, the processed wafer is diced into individual dies (chips) along the dicing streets (scribe lines) between dies. Two main methods are used: mechanical diamond blade dicing (most common) and stealth laser dicing (for fragile or thin wafers). The diced dies are held on a dicing tape stretched across a frame until picked and placed into packages. Die size ranges from less than 1 mm² (small sensors) to over 800 mm² (high-end GPU reticle-limit dies).',
@@ -710,8 +710,8 @@ DICING EQUIPMENT: DISCO Corporation (Japan) is world leader — DAD series blade
       slug: 'packaging',
       stepNumber: '12',
       title: 'Packaging & Assembly',
-      shortDesc: 'Mounting, wiring, and encapsulating the bare die into a robust, testable package.',
-      image: 'real_chip_pkg_1779418720672.png',
+      shortDesc: 'Mounting, interconnecting, and encapsulating bare dies into protective IC packages.',
+      image: 'images/og-image.png',
       color: '#14b8a6',
       overview: 'Packaging is the final manufacturing step where individual dies are mounted, interconnected, and encapsulated into protective packages suitable for printed circuit board (PCB) assembly. The package provides electrical connections from die pads to PCB, mechanical protection from handling and environment, and thermal management to dissipate heat. Advanced packaging (chiplets, 3D stacking, fan-out wafer-level packaging) is now a key differentiator as transistor scaling slows — combining multiple chiplets in one package to achieve system-level performance gains.',
       technicalDetail: `DIE ATTACH: Mount die on substrate using epoxy adhesive (filled with Ag for thermal), solder, or flip-chip bumps. Adhesive cure: 140-180°C for 1-4 hours. Die shear strength >100 g/mm². Flip-chip: solder bump reflow at 250-280°C.
@@ -752,7 +752,7 @@ PACKAGE TYPES: SOIC (8-28 pins), TSOP (28-100 pins), BGA (169-1000+ pins), FCBGA
       slug: 'final-testing',
       stepNumber: '13',
       title: 'Final Testing & Reliability',
-      shortDesc: 'The last line of defense — stress-testing every packaged chip before it ships to customers.',
+      shortDesc: 'Performing burn-in, final electrical testing, and reliability qualification before shipment.',
       image: null,
       color: '#64748b',
       overview: 'Final package testing is the last quality gate before packaged chips ship to customers. Unlike EDS (which tests unpackaged dies on the wafer), final test verifies the complete assembled package including die, wire bonds/solder joints, substrate, and package interconnects under stress conditions (temperature, voltage extremes). Key screens include burn-in (accelerated thermal aging to eliminate infant mortality failures), final electrical test, and reliability qualification. Only chips passing all screens ship as Grade 1 production quality.',
@@ -783,5 +783,131 @@ OUTGOING QUALITY CONTROL: AQL (Acceptable Quality Level) sampling. Cpk (process 
         { name: 'Multitest (now Cohu)', country: 'Germany', role: 'Test handlers for final package test including gravity-feed and strip handlers.' },
       ]
     },
+  ],
+
+  /* ─── CAREERS / OPEN POSITIONS ─────────────────────────────────────── */
+  careers: [
+    {
+      id: 'litho-process-eng',
+      slug: 'lithography-process-engineer',
+      title: 'Lithography Process Engineer',
+      location: 'Austin, TX',
+      department: 'Wafer Fabrication',
+      type: 'Full-time',
+      summary: 'Develop and qualify 193nm immersion and EUV patterning recipes for sub-10nm logic and analog nodes.',
+      responsibilities: [
+        'Optimize photoresist coating, exposure dose, focus, and post-exposure bake parameters.',
+        'Monitor CD-SEM and overlay metrology data to maintain tight critical dimension uniformity.',
+        'Collaborate with equipment suppliers on scanner calibration and defect reduction.',
+        'Author standard operating procedures and statistical process control (SPC) limits.'
+      ],
+      requirements: [
+        'B.S. or M.S. in Electrical Engineering, Chemical Engineering, Physics, or Materials Science.',
+        '2+ years of hands-on cleanroom experience with DUV or EUV lithography scanners.',
+        'Familiarity with OPC, overlay analysis, and SPC methodology.',
+        'Strong data analysis skills using Python, JMP, or SQL.'
+      ]
+    },
+    {
+      id: 'metrology-systems-eng',
+      slug: 'metrology-systems-engineer',
+      title: 'Metrology & Inspection Systems Engineer',
+      location: 'San Jose, CA',
+      department: 'Metrology & Yield',
+      type: 'Full-time',
+      summary: 'Lead optical, e-beam, and white light interferometry tool qualification and defect classification workflows.',
+      responsibilities: [
+        'Qualify CD-SEM, AOI, and WLI inspection recipes across front-end and back-end process modules.',
+        'Analyze defect Pareto charts and drive root-cause investigations with process owners.',
+        'Validate measurement repeatability (GR&R) and tool-to-tool matching.',
+        'Support automated defect classification (ADC) model tuning.'
+      ],
+      requirements: [
+        'B.S. or M.S. in Physics, Optics, Electrical Engineering, or related discipline.',
+        'Experience with KLA, Applied Materials, or Hitachi inspection platforms.',
+        'Understanding of optical diffraction, interferometry, and electron microscopy.',
+        'Ability to work effectively in cross-functional yield engineering teams.'
+      ]
+    },
+    {
+      id: 'plasma-etch-eng',
+      slug: 'plasma-etch-integration-engineer',
+      title: 'Plasma Etch Integration Engineer',
+      location: 'Dallas, TX',
+      department: 'Wafer Fabrication',
+      type: 'Full-time',
+      summary: 'Design anisotropic dry-etch and atomic layer etching processes for high-aspect-ratio transistor structures.',
+      responsibilities: [
+        'Develop RIE and ICP etch recipes with high selectivity to oxide, nitride, and photoresist masks.',
+        'Characterize sidewall profiles, trench depth, and micro-loading using cross-section SEM.',
+        'Reduce chamber-to-chamber drift and extend preventive maintenance intervals.',
+        'Partner with integration teams on FinFET and GAA gate patterning.'
+      ],
+      requirements: [
+        'M.S. or Ph.D. in Chemical Engineering, Materials Science, or Plasma Physics (or B.S. with 3+ years experience).',
+        'Experience operating ICP or CCP plasma etch tools.',
+        'Working knowledge of optical emission spectroscopy (OES) endpointing.',
+        'Strong problem-solving skills in vacuum and RF hardware.'
+      ]
+    },
+    {
+      id: 'cmp-process-intern',
+      slug: 'cmp-process-engineering-intern',
+      title: 'CMP Process Engineering Intern',
+      location: 'Bengaluru, India',
+      department: 'Wafer Fabrication',
+      type: 'Internship',
+      summary: 'Support chemical mechanical planarization slurry characterization, pad conditioning, and post-CMP metrology.',
+      responsibilities: [
+        'Collect and analyze within-wafer non-uniformity (WIWNU) and dishing measurements.',
+        'Assist senior engineers with pad life testing and slurry defectivity experiments.',
+        'Document experimental results and present weekly yield findings.'
+      ],
+      requirements: [
+        'Currently pursuing B.Tech/B.S. or M.S. in Chemical Engineering, Materials Science, or Mechanical Engineering.',
+        'Coursework in semiconductor manufacturing, surface chemistry, or materials characterization.',
+        'Proficiency in spreadsheet modeling or Python for data visualization.'
+      ]
+    },
+    {
+      id: 'test-reliability-eng',
+      slug: 'ic-test-and-reliability-engineer',
+      title: 'IC Test & Reliability Engineer',
+      location: 'Austin, TX',
+      department: 'Packaging & Test',
+      type: 'Full-time',
+      summary: 'Develop automated die sorting (EDS) and final package qualification programs per JEDEC standards.',
+      responsibilities: [
+        'Write and debug ATE test programs for DC parametric, AC timing, and functional scan coverage.',
+        'Manage HTOL, HAST, and temperature cycling reliability qualification lots.',
+        'Coordinate failure analysis using X-ray inspection (AXI) and acoustic microscopy.',
+        'Maintain outgoing quality targets below 10 DPPM for automotive products.'
+      ],
+      requirements: [
+        'B.S. in Electrical or Computer Engineering.',
+        'Experience with Advantest or Teradyne ATE systems and probe card hardware.',
+        'Familiarity with JEDEC JESD22 reliability standards and ESD testing.',
+        'Strong debugging skills with oscilloscopes and logic analyzers.'
+      ]
+    },
+    {
+      id: 'semiconductor-docs-fellow',
+      slug: 'technical-curriculum-research-fellow',
+      title: 'Semiconductor Curriculum & Research Fellow',
+      location: 'Remote',
+      department: 'Research & Documentation',
+      type: 'Part-time',
+      summary: 'Author and review technical reference modules covering wafer fabrication, metrology, and packaging.',
+      responsibilities: [
+        'Verify technical specifications, equations, and process parameters against peer-reviewed literature.',
+        'Write clear, concise documentation for fabrication steps and inspection instrumentation.',
+        'Collaborate with engineering contributors to maintain accuracy across all 13 process modules.'
+      ],
+      requirements: [
+        'Graduate student or practicing engineer in semiconductor processing or VLSI.',
+        'Strong technical writing skills with emphasis on clarity and factual accuracy.',
+        'Familiarity with IEEE, SEMI, and ITRS semiconductor roadmaps.'
+      ]
+    }
   ]
 };

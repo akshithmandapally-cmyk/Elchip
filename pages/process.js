@@ -1,14 +1,29 @@
-/* ─── pages/process.js — Process Detail Page Renderer ───────────────────
-   Security: All text content set via textContent. SVGs via DOMParser.
-   No innerHTML used with dynamic data. Static HTML structure only.
+/* ─── pages/process.js — Manufacturing Step Detail Page ───────────────────
+   Security: All dynamic content inserted via textContent only.
    ────────────────────────────────────────────────────────────────────────── */
 
 window.renderProcess = function(container, slug) {
   const data = window.SEMI_DATA;
-  const step = data.steps.find(s => s.slug === slug);
+  const step = (data.steps || []).find(s => s.slug === slug);
 
   if (!step) {
-    container.appendChild(render404('process', slug));
+    const errSec = document.createElement('section');
+    errSec.className = 'section';
+    const errInner = document.createElement('div');
+    errInner.className = 'container';
+    const h1 = document.createElement('h1');
+    h1.textContent = 'Process step not found';
+    const p = document.createElement('p');
+    p.textContent = 'The requested manufacturing step could not be found.';
+    p.style.margin = '12px 0 24px';
+    const back = document.createElement('a');
+    back.className = 'btn btn-primary';
+    back.href = '#/process-flow';
+    back.textContent = 'Return to manufacturing process';
+    errInner.append(h1, p, back);
+    errSec.appendChild(errInner);
+    container.appendChild(errSec);
+    container.appendChild(window._buildFooter());
     return;
   }
 
@@ -18,346 +33,237 @@ window.renderProcess = function(container, slug) {
 
   const frag = document.createDocumentFragment();
 
-  /* ── HERO ──────────────────────────────────────────────────────────── */
-  const hero = document.createElement('div');
-  hero.className = 'process-hero';
+  /* ── PAGE HEADER ─────────────────────────────────────────────────────── */
+  const header = document.createElement('section');
+  header.className = 'page-header';
 
-  const heroInner = document.createElement('div');
-  heroInner.className = 'process-hero-inner page-enter';
+  const headerContainer = document.createElement('div');
+  headerContainer.className = 'container';
 
-  // Breadcrumb nav
   const breadcrumb = document.createElement('nav');
-  breadcrumb.className = 'process-nav-bar';
+  breadcrumb.className = 'breadcrumb';
   breadcrumb.setAttribute('aria-label', 'Breadcrumb');
 
   const homeLink = document.createElement('a');
   homeLink.href = '#/';
   homeLink.textContent = 'Home';
   const sep1 = document.createElement('span');
-  sep1.textContent = ' / ';
+  sep1.textContent = '/';
   const flowLink = document.createElement('a');
   flowLink.href = '#/process-flow';
-  flowLink.textContent = 'Process Flow';
+  flowLink.textContent = 'Manufacturing Process';
   const sep2 = document.createElement('span');
-  sep2.textContent = ' / ';
-  const current = document.createElement('span');
-  current.style.color = 'rgba(255,255,255,0.7)';
-  current.textContent = step.title;
-  breadcrumb.append(homeLink, sep1, flowLink, sep2, current);
+  sep2.textContent = '/';
+  const cur = document.createElement('span');
+  cur.textContent = `Step ${step.stepNumber}`;
+  breadcrumb.append(homeLink, sep1, flowLink, sep2, cur);
 
-  // Hero grid
   const heroGrid = document.createElement('div');
-  heroGrid.className = 'process-hero-grid';
+  heroGrid.className = step.image ? 'detail-hero-grid' : '';
 
-  const heroLeft = document.createElement('div');
+  const left = document.createElement('div');
+  const h1 = document.createElement('h1');
+  h1.textContent = step.title;
 
-  const stepBadge = document.createElement('div');
-  stepBadge.style.display = 'flex';
-  stepBadge.style.gap = '0.5rem';
-  stepBadge.style.alignItems = 'center';
-  stepBadge.style.marginBottom = '1rem';
+  const shortDesc = document.createElement('p');
+  shortDesc.textContent = step.shortDesc;
+  shortDesc.style.marginTop = '8px';
 
-  const stepNumBadge = document.createElement('span');
-  stepNumBadge.className = 'badge badge-accent';
-  stepNumBadge.textContent = 'Step ' + step.stepNumber;
-  const catBadge = document.createElement('span');
-  catBadge.className = 'badge badge-white';
-  catBadge.textContent = 'IC Fabrication';
-  stepBadge.append(stepNumBadge, catBadge);
+  left.append(h1, shortDesc);
+  heroGrid.appendChild(left);
 
-  const heroH1 = document.createElement('h1');
-  heroH1.style.cssText = 'font-size:clamp(1.8rem,4vw,3rem); font-weight:900; letter-spacing:-0.025em; margin-bottom:1rem; line-height:1.1;';
-  heroH1.textContent = step.title;
-
-  const heroShort = document.createElement('p');
-  heroShort.style.cssText = 'font-size:1.05rem; color:rgba(255,255,255,0.65); line-height:1.75; max-width:560px; margin-bottom:1.5rem;';
-  heroShort.textContent = step.shortDesc;
-
-  // Color accent bar
-  const accentBar = document.createElement('div');
-  accentBar.style.cssText = `width:48px; height:3px; border-radius:3px; background:${step.color}; margin-bottom:1.5rem;`;
-
-  heroLeft.append(stepBadge, accentBar, heroH1, heroShort);
-
-  // Hero image
-  const heroRight = document.createElement('div');
   if (step.image) {
+    const right = document.createElement('div');
     const img = document.createElement('img');
     img.src = step.image;
-    img.alt = step.title + ' — process image';
-    img.className = 'process-hero-image';
+    img.alt = `${step.title} semiconductor cleanroom equipment`;
+    img.className = 'detail-image';
     img.loading = 'lazy';
-    heroRight.appendChild(img);
-  } else {
-    const placeholder = document.createElement('div');
-    placeholder.className = 'process-hero-image-placeholder';
-    const emoji = getStepEmoji(step.slug);
-    placeholder.textContent = emoji;
-    heroRight.appendChild(placeholder);
+    right.appendChild(img);
+    heroGrid.appendChild(right);
   }
 
-  heroGrid.append(heroLeft, heroRight);
-  heroInner.append(breadcrumb, heroGrid);
-  hero.appendChild(heroInner);
-  frag.appendChild(hero);
+  headerContainer.append(breadcrumb, heroGrid);
+  header.appendChild(headerContainer);
+  frag.appendChild(header);
 
-  /* ── MAIN CONTENT ─────────────────────────────────────────────────── */
-  const main = document.createElement('main');
-  main.className = 'container page-enter';
-  main.style.paddingTop = '3rem';
-  main.setAttribute('id', 'main-content');
+  /* ── MAIN CONTENT ────────────────────────────────────────────────────── */
+  const mainSec = document.createElement('section');
+  mainSec.className = 'section';
 
-  /* ── SECTION: OVERVIEW ──────────────────────────────────────────── */
-  appendSection(main, {
-    label: 'Process Overview',
-    title: 'Purpose & Principle',
-    content: () => {
+  const mainContainer = document.createElement('div');
+  mainContainer.className = 'container';
+
+  // Overview
+  const ovBlock = document.createElement('div');
+  ovBlock.className = 'detail-block';
+  const ovH2 = document.createElement('h2');
+  ovH2.textContent = 'Process overview';
+  const ovP = document.createElement('p');
+  ovP.textContent = step.overview;
+  ovBlock.append(ovH2, ovP);
+  mainContainer.appendChild(ovBlock);
+
+  // Technical details
+  if (step.technicalDetail) {
+    const techBlock = document.createElement('div');
+    techBlock.className = 'detail-block';
+    const techH2 = document.createElement('h2');
+    techH2.textContent = 'Technical parameters';
+    techBlock.appendChild(techH2);
+
+    step.technicalDetail.split('\n\n').forEach(paragraph => {
       const p = document.createElement('p');
-      p.style.cssText = 'font-size:0.95rem; color:rgba(255,255,255,0.72); line-height:1.85;';
-      p.textContent = step.overview;
-      return p;
-    }
-  });
-
-  /* ── SECTION: TECHNICAL DETAIL ─────────────────────────────────── */
-  appendSection(main, {
-    label: 'Technical Data',
-    title: 'Process Parameters & Chemistry',
-    content: () => {
-      const box = document.createElement('pre');
-      box.className = 'tech-box';
-      box.textContent = step.technicalDetail;
-      return box;
-    }
-  });
-
-  /* ── SECTION: PROCESS FLOW ─────────────────────────────────────── */
-  appendSection(main, {
-    label: 'Step-by-Step',
-    title: 'Process Flow Diagram',
-    content: () => buildProcessFlow(step.processFlow, step.color)
-  });
-
-  /* ── SECTION: INSPECTION TOOLS ─────────────────────────────────── */
-  const toolsForStep = data.tools.filter(t => step.inspectionTools.includes(t.id));
-  if (toolsForStep.length > 0) {
-    appendSection(main, {
-      label: 'Metrology & Quality Control',
-      title: 'Inspection & Metrology Tools',
-      content: () => {
-        const grid = document.createElement('div');
-        grid.className = 'tools-grid';
-        toolsForStep.forEach(tool => {
-          const card = document.createElement('a');
-          card.className = 'tool-card';
-          card.href = '#/tool/' + tool.slug;
-          card.setAttribute('aria-label', tool.name + ' — ' + tool.fullName);
-
-          const icon = document.createElement('span');
-          icon.className = 'tool-card-icon';
-          icon.textContent = tool.icon;
-
-          const name = document.createElement('div');
-          name.className = 'tool-card-name';
-          name.textContent = tool.name;
-
-          const full = document.createElement('div');
-          full.className = 'tool-card-full';
-          full.textContent = tool.fullName;
-
-          const processes = document.createElement('div');
-          processes.style.marginTop = '0.6rem';
-          const procBadge = document.createElement('span');
-          procBadge.className = `badge ${tool.category === 'Inspection' ? 'badge-orange' : 'badge-cyan'}`;
-          procBadge.textContent = tool.category;
-          processes.appendChild(procBadge);
-
-          card.append(icon, name, full, processes);
-          grid.appendChild(card);
-        });
-        return grid;
-      }
+      p.textContent = paragraph;
+      p.style.marginBottom = '12px';
+      techBlock.appendChild(p);
     });
+    mainContainer.appendChild(techBlock);
   }
 
-  /* ── SECTION: EQUIPMENT SUPPLIERS ──────────────────────────────── */
-  if (step.companyDetails && step.companyDetails.length > 0) {
-    appendSection(main, {
-      label: 'Industry Ecosystem',
-      title: 'Equipment Suppliers & Companies',
-      content: () => {
-        const grid = document.createElement('div');
-        grid.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem;';
+  // Process sequence
+  if (step.processFlow && step.processFlow.length) {
+    const flowBlock = document.createElement('div');
+    flowBlock.className = 'detail-block';
+    const flowH2 = document.createElement('h2');
+    flowH2.textContent = 'Process sequence';
+    flowBlock.appendChild(flowH2);
 
-        step.companyDetails.forEach(co => {
-          const card = document.createElement('div');
-          card.className = 'company-card';
+    const flowGrid = document.createElement('div');
+    flowGrid.className = 'flow-steps-grid';
 
-          const header = document.createElement('div');
-          header.className = 'company-card-header';
-          header.style.marginBottom = '0.75rem';
+    step.processFlow.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'flow-step-item';
 
-          const nameEl = document.createElement('div');
-          nameEl.className = 'company-card-name';
-          nameEl.textContent = co.name;
+      const title = document.createElement('h3');
+      title.className = 'flow-step-title';
+      title.textContent = `${idx + 1}. ${item.step}`;
 
-          const countryEl = document.createElement('div');
-          countryEl.className = 'company-card-full';
-          countryEl.textContent = co.country;
+      const desc = document.createElement('p');
+      desc.textContent = item.desc || '';
+      desc.style.fontSize = '0.9375rem';
 
-          header.append(nameEl, countryEl);
-
-          const role = document.createElement('p');
-          role.style.cssText = 'font-size:0.85rem; color:rgba(255,255,255,0.6); line-height:1.65;';
-          role.textContent = co.role;
-
-          card.append(header, role);
-          grid.appendChild(card);
-        });
-
-        return grid;
-      }
+      card.append(title, desc);
+      flowGrid.appendChild(card);
     });
+
+    flowBlock.appendChild(flowGrid);
+    mainContainer.appendChild(flowBlock);
   }
 
-  /* ── PREV / NEXT NAVIGATION ─────────────────────────────────────── */
-  const stepNavEl = document.createElement('nav');
-  stepNavEl.className = 'step-nav';
-  stepNavEl.setAttribute('aria-label', 'Step navigation');
+  // Related inspection tools
+  const relatedTools = (data.tools || []).filter(t => (step.inspectionTools || []).includes(t.slug));
+  if (relatedTools.length) {
+    const toolsBlock = document.createElement('div');
+    toolsBlock.className = 'detail-block';
+    const toolsH2 = document.createElement('h2');
+    toolsH2.textContent = 'Inspection and metrology equipment';
+    toolsBlock.appendChild(toolsH2);
+
+    const toolsGrid = document.createElement('div');
+    toolsGrid.className = 'tools-grid';
+
+    relatedTools.forEach(tool => {
+      const card = document.createElement('a');
+      card.className = 'tool-card';
+      card.href = '#/tool/' + tool.slug;
+
+      const body = document.createElement('div');
+      body.className = 'tool-card-body';
+
+      const badge = document.createElement('span');
+      badge.className = 'tool-card-badge';
+      badge.textContent = tool.icon || 'Tool';
+
+      const name = document.createElement('h3');
+      name.className = 'tool-card-name';
+      name.textContent = tool.name;
+
+      const desc = document.createElement('p');
+      desc.className = 'tool-card-desc';
+      desc.textContent = tool.whatItIs;
+
+      body.append(badge, name, desc);
+      card.appendChild(body);
+      toolsGrid.appendChild(card);
+    });
+
+    toolsBlock.appendChild(toolsGrid);
+    mainContainer.appendChild(toolsBlock);
+  }
+
+  // Suppliers
+  if (step.companyDetails && step.companyDetails.length) {
+    const coBlock = document.createElement('div');
+    coBlock.className = 'detail-block';
+    const coH2 = document.createElement('h2');
+    coH2.textContent = 'Equipment and material suppliers';
+    coBlock.appendChild(coH2);
+
+    const coGrid = document.createElement('div');
+    coGrid.className = 'companies-grid';
+
+    step.companyDetails.forEach(co => {
+      const card = document.createElement('div');
+      card.className = 'company-card';
+
+      const hdr = document.createElement('div');
+      hdr.className = 'company-card-header';
+
+      const logoBox = document.createElement('div');
+      logoBox.className = 'company-logo-box';
+      logoBox.setAttribute('aria-hidden', 'true');
+      logoBox.textContent = co.name.slice(0, 2).toUpperCase();
+
+      const info = document.createElement('div');
+      const name = document.createElement('h3');
+      name.className = 'company-card-name';
+      name.textContent = co.name;
+      const meta = document.createElement('div');
+      meta.className = 'company-card-meta';
+      meta.textContent = co.country;
+      info.append(name, meta);
+      hdr.append(logoBox, info);
+
+      const role = document.createElement('p');
+      role.className = 'company-card-desc';
+      role.textContent = co.role;
+
+      card.append(hdr, role);
+      coGrid.appendChild(card);
+    });
+
+    coBlock.appendChild(coGrid);
+    mainContainer.appendChild(coBlock);
+  }
+
+  // Step navigation
+  const navBar = document.createElement('div');
+  navBar.className = 'step-nav-bar';
 
   if (prevStep) {
-    const prevBtn = document.createElement('a');
-    prevBtn.className = 'step-nav-btn prev';
-    prevBtn.href = '#/process/' + prevStep.slug;
-    prevBtn.setAttribute('aria-label', 'Previous step: ' + prevStep.title);
-    const prevLabel = document.createElement('span');
-    prevLabel.className = 'step-nav-label';
-    prevLabel.textContent = '← Previous';
-    const prevTitle = document.createElement('span');
-    prevTitle.className = 'step-nav-title';
-    prevTitle.textContent = prevStep.title;
-    prevBtn.append(prevLabel, prevTitle);
-    stepNavEl.appendChild(prevBtn);
+    const prevLink = document.createElement('a');
+    prevLink.className = 'btn btn-secondary';
+    prevLink.href = '#/process/' + prevStep.slug;
+    prevLink.textContent = `Previous: Step ${prevStep.stepNumber} — ${prevStep.title}`;
+    navBar.appendChild(prevLink);
   } else {
-    const spacer = document.createElement('div');
-    stepNavEl.appendChild(spacer);
+    navBar.appendChild(document.createElement('span'));
   }
 
   if (nextStep) {
-    const nextBtn = document.createElement('a');
-    nextBtn.className = 'step-nav-btn';
-    nextBtn.href = '#/process/' + nextStep.slug;
-    nextBtn.style.marginLeft = 'auto';
-    nextBtn.style.textAlign = 'right';
-    nextBtn.setAttribute('aria-label', 'Next step: ' + nextStep.title);
-    const nextLabel = document.createElement('span');
-    nextLabel.className = 'step-nav-label';
-    nextLabel.textContent = 'Next →';
-    const nextTitle = document.createElement('span');
-    nextTitle.className = 'step-nav-title';
-    nextTitle.textContent = nextStep.title;
-    nextBtn.append(nextLabel, nextTitle);
-    stepNavEl.appendChild(nextBtn);
+    const nextLink = document.createElement('a');
+    nextLink.className = 'btn btn-primary';
+    nextLink.href = '#/process/' + nextStep.slug;
+    nextLink.textContent = `Next: Step ${nextStep.stepNumber} — ${nextStep.title}`;
+    navBar.appendChild(nextLink);
   }
 
-  main.appendChild(stepNavEl);
-  main.style.paddingBottom = '4rem';
+  mainContainer.appendChild(navBar);
+  mainSec.appendChild(mainContainer);
+  frag.appendChild(mainSec);
 
-  frag.appendChild(main);
   frag.appendChild(window._buildFooter());
-
   container.appendChild(frag);
 };
-
-/* ─── Helper: Build animated process flow ─────────────────────────────── */
-function buildProcessFlow(steps, color) {
-  const container = document.createElement('div');
-  container.className = 'flow-container';
-
-  steps.forEach((s, i) => {
-    const step = document.createElement('div');
-    step.className = 'flow-step';
-    step.style.animation = `fadeSlideUp 0.4s ${i * 0.07}s cubic-bezier(0.4,0,0.2,1) both`;
-
-    const connector = document.createElement('div');
-    connector.className = 'flow-connector';
-
-    const dot = document.createElement('div');
-    dot.className = 'flow-dot';
-    dot.textContent = String(i + 1).padStart(2, '0');
-    dot.style.setProperty('--step-color', color);
-
-    const line = document.createElement('div');
-    line.className = 'flow-line';
-
-    connector.append(dot);
-    if (i < steps.length - 1) connector.append(line);
-
-    const content = document.createElement('div');
-    content.className = 'flow-content';
-
-    const h4 = document.createElement('h4');
-    h4.textContent = s.step;
-
-    const p = document.createElement('p');
-    p.textContent = s.desc;
-
-    content.append(h4, p);
-    step.append(connector, content);
-    container.appendChild(step);
-  });
-
-  return container;
-}
-
-/* ─── Helper: Append a section block ─────────────────────────────────── */
-function appendSection(parent, { label, title, content }) {
-  const section = document.createElement('div');
-  section.style.cssText = 'margin-bottom:3.5rem; padding-bottom:3rem; border-bottom:1px solid rgba(255,255,255,0.06);';
-
-  const lbl = document.createElement('span');
-  lbl.className = 'section-label';
-  lbl.textContent = label;
-
-  const h2 = document.createElement('h2');
-  h2.style.cssText = 'font-size:clamp(1.3rem,3vw,1.75rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:1.5rem; color:#fff;';
-  h2.textContent = title;
-
-  const body = content();
-
-  section.append(lbl, h2, body);
-  parent.appendChild(section);
-}
-
-/* ─── Helper: 404 ────────────────────────────────────────────────────── */
-function render404(type, slug) {
-  const div = document.createElement('div');
-  div.style.cssText = 'min-height:60vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 1.5rem;';
-
-  const code = document.createElement('div');
-  code.style.cssText = 'font-family:var(--mono); font-size:4rem; font-weight:700; color:rgba(255,255,255,0.1); margin-bottom:1rem;';
-  code.textContent = '404';
-
-  const msg = document.createElement('p');
-  msg.style.cssText = 'font-size:1rem; color:rgba(255,255,255,0.5); margin-bottom:1.5rem;';
-  msg.textContent = type + ' "' + slug + '" not found';
-
-  const link = document.createElement('a');
-  link.className = 'btn btn-ghost';
-  link.href = '#/';
-  link.textContent = '← Back to Home';
-
-  div.append(code, msg, link);
-  return div;
-}
-
-/* ─── Helper: Step emoji ─────────────────────────────────────────────── */
-function getStepEmoji(slug) {
-  const map = {
-    'wafer-preparation': '⬡', 'oxidation': '🔥', 'photolithography': '🎯',
-    'etching': '⚗️', 'ion-implantation': '⚡', 'thin-film-deposition': '🔲',
-    'cmp': '🔄', 'metallization': '🔌', 'wafer-inspection': '🔬',
-    'die-testing': '📊', 'dicing': '✂️', 'packaging': '📦', 'final-testing': '✅'
-  };
-  return map[slug] || '🔬';
-}

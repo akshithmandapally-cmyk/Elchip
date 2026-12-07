@@ -1,176 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ELCHIP — Semiconductor Manufacturing & Inspection System</title>
-  <meta name="description" content="Explore semiconductor IC fabrication processes — from silicon wafer preparation to final package testing. Dive into 13 manufacturing steps, inspection tools, and industry companies.">
-  <meta name="keywords" content="semiconductor manufacturing, photolithography, etching, ion implantation, CMP, wafer inspection, ASML, KLA, TSMC, IC fabrication">
+  <title>ELCHIP — Semiconductor Manufacturing and Inspection Platform</title>
+  <meta name="description" content="Technical reference for semiconductor IC fabrication: 13 manufacturing steps, metrology and inspection tools, and global foundries and equipment suppliers.">
   <meta name="author" content="Akshith Mandapally">
 
   <link rel="canonical" href="https://akshithmandapally-cmyk.github.io/Elchip/">
 
-  <!-- Open Graph / Facebook / LinkedIn (Checklist Item 6 & 7) -->
-  <meta property="og:title" content="ELCHIP — Semiconductor Manufacturing & Inspection Platform">
-  <meta property="og:description" content="Explore nanoscale semiconductor IC fabrication processes — from silicon wafer prep to EUV lithography, metrology, and global foundries.">
+  <!-- Open Graph -->
+  <meta property="og:title" content="ELCHIP — Semiconductor Manufacturing and Inspection Platform">
+  <meta property="og:description" content="Explore 13 semiconductor IC fabrication steps, inspection and metrology equipment, and global foundries.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://akshithmandapally-cmyk.github.io/Elchip/">
-  <meta property="og:image" content="https://akshithmandapally-cmyk.github.io/Elchip/real_chip_pkg_1779418720672.png">
+  <meta property="og:image" content="https://akshithmandapally-cmyk.github.io/Elchip/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="ELCHIP">
 
-  <!-- Twitter Card (Checklist Item 6 & 7) -->
+  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="ELCHIP — Semiconductor Manufacturing & Inspection Platform">
-  <meta name="twitter:description" content="Explore 13 nanoscale IC fabrication phases, inspection equipment physics, and global foundries.">
-  <meta name="twitter:image" content="https://akshithmandapally-cmyk.github.io/Elchip/real_chip_pkg_1779418720672.png">
-  <meta name="twitter:creator" content="@AkshithMandapally">
+  <meta name="twitter:title" content="ELCHIP — Semiconductor Manufacturing and Inspection Platform">
+  <meta name="twitter:description" content="Explore 13 semiconductor IC fabrication steps, inspection and metrology equipment, and global foundries.">
+  <meta name="twitter:image" content="https://akshithmandapally-cmyk.github.io/Elchip/images/og-image.png">
 
-  <!-- Favicon & Touch Icons (Checklist Item 8) -->
-  <link rel="icon" type="image/png" sizes="32x32" href="tnc-removebg-preview.png?v=3">
-  <link rel="icon" type="image/png" sizes="192x192" href="tnc-removebg-preview.png?v=3">
-  <link rel="apple-touch-icon" href="tnc-removebg-preview.png?v=3">
-  <meta name="theme-color" content="#000000">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/logo.png">
+  <meta name="theme-color" content="#FFFFFF">
 
-  <!-- Page Speed: Resource Preconnects (Checklist Item 12) -->
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="dns-prefetch" href="https://unpkg.com">
-  <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
-  <link rel="dns-prefetch" href="https://upload.wikimedia.org">
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 
-  <!-- Content Security Policy & Force HTTPS (Checklist Item 4) -->
+  <!-- Content Security Policy -->
   <meta http-equiv="Content-Security-Policy"
-    content="upgrade-insecure-requests;
-             default-src 'self';
-             script-src 'self' https://unpkg.com;
-             style-src 'self' 'unsafe-inline' https://unpkg.com;
-             font-src 'self';
-             img-src 'self' data: https://upload.wikimedia.org https://en.wikipedia.org https://img.youtube.com https://books.google.com https://*.google.com https://*.ggpht.com;
-             connect-src 'self' https://en.wikipedia.org https://api.duckduckgo.com https://yewtu.be https://invidious.lunar.icu https://vid.puffyan.us https://invidious.flokinet.to https://www.googleapis.com https://generativelanguage.googleapis.com https://export.arxiv.org https://yt.chocolatemoo53.com https://inv.thepixora.com;
-             frame-src https://www.youtube.com https://www.youtube-nocookie.com;
-             object-src 'none';
-             frame-ancestors 'none';">
+    content="default-src 'self';
+             script-src 'self';
+             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+             font-src 'self' https://fonts.gstatic.com;
+             img-src 'self' data:;
+             connect-src 'self';
+             object-src 'none';">
 
-  <!-- Clickjacking protection -->
-  <meta http-equiv="X-Frame-Options" content="DENY">
-  <!-- Prevent MIME sniffing -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
-  <!-- AOS — Animate on Scroll -->
-  <link rel="stylesheet"
-    href="https://unpkg.com/aos@2.3.1/dist/aos.css"
-    crossorigin="anonymous">
-
-  <!-- Global styles -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <!-- ─── LOADING SCREEN ──────────────────────────────────────────────── -->
-  <div class="loading-screen" id="loading-screen" aria-live="polite" aria-label="Loading platform">
-    <div class="loading-rabbit" aria-hidden="true">
-      <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="rabbit-svg">
-        <!-- Ears -->
-        <ellipse cx="22" cy="14" rx="5" ry="12" fill="white" opacity="0.9"/>
-        <ellipse cx="42" cy="14" rx="5" ry="12" fill="white" opacity="0.9"/>
-        <ellipse cx="22" cy="14" rx="2.5" ry="8" fill="rgba(255,200,200,0.4)"/>
-        <ellipse cx="42" cy="14" rx="2.5" ry="8" fill="rgba(255,200,200,0.4)"/>
-        <!-- Head -->
-        <ellipse cx="32" cy="30" rx="14" ry="13" fill="white" opacity="0.95"/>
-        <!-- Eyes -->
-        <circle cx="26" cy="27" r="2.5" fill="#111"/>
-        <circle cx="38" cy="27" r="2.5" fill="#111"/>
-        <circle cx="27" cy="26" r="0.8" fill="white"/>
-        <circle cx="39" cy="26" r="0.8" fill="white"/>
-        <!-- Nose -->
-        <ellipse cx="32" cy="32" rx="2" ry="1.2" fill="rgba(255,150,150,0.7)"/>
-        <!-- Mouth -->
-        <path d="M30 33.5 Q32 35.5 34 33.5" stroke="rgba(150,100,100,0.5)" stroke-width="0.8" fill="none" stroke-linecap="round"/>
-        <!-- Body -->
-        <ellipse cx="32" cy="50" rx="11" ry="9" fill="white" opacity="0.9"/>
-        <!-- Tail -->
-        <circle cx="43" cy="52" r="4" fill="white" opacity="0.85"/>
-        <!-- Front paws -->
-        <ellipse cx="22" cy="58" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-        <ellipse cx="32" cy="60" rx="4" ry="2.5" fill="white" opacity="0.85"/>
-      </svg>
-    </div>
-    <div class="loading-logo">ELCHIP</div>
-    <div class="loading-bar-wrap">
-      <div class="loading-bar"></div>
-    </div>
-    <div class="loading-text">Initializing Research Platform</div>
-  </div>
+  <!-- Sticky Navigation Shell -->
+  <header class="nav-shell" id="nav-shell"></header>
 
-  <!-- ─── NAV SHELL ───────────────────────────────────────────────────── -->
-  <!-- Nav is built dynamically by app.js using secure DOM construction -->
-  <div class="nav-shell" id="nav-shell" role="banner"></div>
+  <!-- Main App Container with pre-rendered crawlable content -->
+  <main id="app">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-inner">
+          <h1 class="hero-title">Semiconductor manufacturing and inspection reference</h1>
+          <p class="hero-sub">Technical documentation covering the 13 phases of integrated circuit fabrication, cleanroom metrology instruments, and global semiconductor equipment suppliers.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#/process-flow">Explore manufacturing process</a>
+            <a class="btn btn-secondary" href="#/tools">View inspection tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- ─── APP CONTAINER ───────────────────────────────────────────────── -->
-  <!-- All page content is rendered here by the hash router in app.js -->
-  <div id="app" role="main" aria-live="polite"></div>
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Manufacturing process</h2>
+            <p class="section-desc">Integrated circuit fabrication spans 13 major process modules from raw silicon wafer preparation to final package reliability testing.</p>
+          </div>
+        </div>
+        <div class="process-grid">
+          <a class="process-card" href="#/process/wafer-preparation">
+            <span class="process-card-num">Step 01</span>
+            <h3 class="process-card-title">Silicon Wafer Preparation</h3>
+            <p class="process-card-desc">Refining quartz to electronic-grade silicon ingots, slicing, and polishing 300mm wafers.</p>
+          </a>
+          <a class="process-card" href="#/process/oxidation">
+            <span class="process-card-num">Step 02</span>
+            <h3 class="process-card-title">Oxidation</h3>
+            <p class="process-card-desc">Growing thermal silicon dioxide insulating layers on the silicon wafer surface.</p>
+          </a>
+          <a class="process-card" href="#/process/photolithography">
+            <span class="process-card-num">Step 03</span>
+            <h3 class="process-card-title">Photolithography</h3>
+            <p class="process-card-desc">Transferring circuit patterns from photomasks onto photoresist using DUV and EUV light.</p>
+          </a>
+          <a class="process-card" href="#/process/etching">
+            <span class="process-card-num">Step 04</span>
+            <h3 class="process-card-title">Etching</h3>
+            <p class="process-card-desc">Selectively removing material with wet chemistry or plasma to form vertical 3D structures.</p>
+          </a>
+          <a class="process-card" href="#/process/ion-implantation">
+            <span class="process-card-num">Step 05</span>
+            <h3 class="process-card-title">Ion Implantation</h3>
+            <p class="process-card-desc">Accelerating dopant ions into silicon to define P-type and N-type electrical regions.</p>
+          </a>
+          <a class="process-card" href="#/process/thin-film-deposition">
+            <span class="process-card-num">Step 06</span>
+            <h3 class="process-card-title">Thin Film Deposition</h3>
+            <p class="process-card-desc">Depositing conductive, dielectric, and barrier thin films via PVD, CVD, and ALD.</p>
+          </a>
+          <a class="process-card" href="#/process/cmp">
+            <span class="process-card-num">Step 07</span>
+            <h3 class="process-card-title">Chemical Mechanical Planarization</h3>
+            <p class="process-card-desc">Planarizing wafer topography with chemical slurry and mechanical polishing between layers.</p>
+          </a>
+          <a class="process-card" href="#/process/metallization">
+            <span class="process-card-num">Step 08</span>
+            <h3 class="process-card-title">Metallization &amp; Interconnects</h3>
+            <p class="process-card-desc">Building multi-layer copper and tungsten interconnect networks using dual-damascene processing.</p>
+          </a>
+          <a class="process-card" href="#/process/wafer-inspection">
+            <span class="process-card-num">Step 09</span>
+            <h3 class="process-card-title">Wafer Inspection &amp; Metrology</h3>
+            <p class="process-card-desc">Detecting wafer defects and measuring critical dimensions, overlay, and film thickness.</p>
+          </a>
+          <a class="process-card" href="#/process/die-testing">
+            <span class="process-card-num">Step 10</span>
+            <h3 class="process-card-title">Electrical Die Testing (EDS)</h3>
+            <p class="process-card-desc">Probing each die on the wafer with automated test patterns to sort pass and fail bins.</p>
+          </a>
+          <a class="process-card" href="#/process/dicing">
+            <span class="process-card-num">Step 11</span>
+            <h3 class="process-card-title">Dicing &amp; Die Separation</h3>
+            <p class="process-card-desc">Separating tested wafers into individual dies with diamond blades or stealth lasers.</p>
+          </a>
+          <a class="process-card" href="#/process/packaging">
+            <span class="process-card-num">Step 12</span>
+            <h3 class="process-card-title">Packaging &amp; Assembly</h3>
+            <p class="process-card-desc">Mounting, interconnecting, and encapsulating bare dies into protective IC packages.</p>
+          </a>
+          <a class="process-card" href="#/process/final-testing">
+            <span class="process-card-num">Step 13</span>
+            <h3 class="process-card-title">Final Testing &amp; Reliability</h3>
+            <p class="process-card-desc">Performing burn-in, final electrical testing, and reliability qualification before shipment.</p>
+          </a>
+        </div>
+      </div>
+    </section>
 
-  <!-- ─── SCRIPTS (deferred, loaded in dependency order) ──────────────── -->
-  <!-- 
-    Load order:
-    1. Data layer (semiconductor.js) — pure static data, no user input
-    2. Component utilities (wafer-canvas.js, glossary) 
-    3. Page renderers (home, process, tool, companies)
-    4. Main app router (app.js) — initializes last after all modules loaded
-    
-    Security: All scripts are same-origin (self). 
-    AOS CDN allowed in CSP above with SRI integrity check.
-    No dynamic script loading or eval() used anywhere.
-  -->
+    <section class="section-gray">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Inspection and metrology tools</h2>
+            <p class="section-desc">Optical, electron-beam, probe, and X-ray instruments used to monitor yield and measure nanoscale features.</p>
+          </div>
+          <a class="btn btn-secondary" href="#/tools">View all tools</a>
+        </div>
+      </div>
+    </section>
 
-  <!-- Static educational data from PDF -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Foundries and equipment suppliers</h2>
+            <p class="section-desc">Key semiconductor manufacturers and capital equipment companies across lithography, etch, deposition, and metrology.</p>
+          </div>
+          <a class="btn btn-secondary" href="#/companies">View directory</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-gray">
+      <div class="container">
+        <div class="careers-cta-box">
+          <div>
+            <h2 class="section-title">Careers at ELCHIP</h2>
+            <p class="section-desc">Explore open engineering roles across wafer fabrication, metrology systems, test engineering, and technical documentation.</p>
+          </div>
+          <a class="btn btn-primary" href="#/careers">View open positions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Data & Application Scripts -->
   <script src="data/semiconductor.js"></script>
-
-  <!-- Component utilities -->
-  <script src="components/wafer-canvas.js"></script>
-
-  <!-- Page renderers -->
   <script src="pages/home.js"></script>
   <script src="pages/process.js"></script>
   <script src="pages/tool.js"></script>
   <script src="pages/companies.js"></script>
+  <script src="pages/careers.js"></script>
+  <script src="pages/auth.js"></script>
   <script src="pages/team.js"></script>
+  <script src="pages/connect.js"></script>
   <script src="pages/privacy.js"></script>
   <script src="pages/terms.js"></script>
-  <script src="pages/auth.js"></script>
-  <script src="pages/connect.js"></script>
   <script src="pages/dashboard.js"></script>
-
-  <!-- Router — must load last -->
-  <script src="app.js?v=2"></script>
-
-  <!-- AOS (Animate on Scroll) — CDN with integrity check
-       TODO(security): Update SRI hash when upgrading AOS version. -->
-  <!-- TODO(security): Add verified SRI hash before production deployment.
-       Generate with: openssl dgst -sha384 -binary aos.js | openssl base64 -A -->
-  <script
-    src="https://unpkg.com/aos@2.3.1/dist/aos.js"
-    crossorigin="anonymous"
-    defer></script>
-
-  <script>
-    // Initialize AOS after DOM is ready
-    // Security: No user data passed to AOS configuration
-    document.addEventListener('DOMContentLoaded', function() {
-      if (typeof AOS !== 'undefined') {
-        AOS.init({
-          duration: 650,
-          once: true,
-          offset: 60,
-          easing: 'ease-out-cubic',
-        });
-      }
-    });
-  </script>
-
+  <script src="app.js"></script>
 </body>
-
 </html>

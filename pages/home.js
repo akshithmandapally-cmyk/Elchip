@@ -1,423 +1,284 @@
-/* ─── pages/home.js — Landing page renderer ─────────────────────────────
-   Security: All dynamic content uses textContent or createElement — no innerHTML
-   with user-supplied data. Static HTML built with secure DOM patterns.
+/* ─── pages/home.js — Home Page Renderer ─────────────────────────────────
+   Clean TI-inspired layout: Hero, 13-step process grid, inspection tools,
+   companies grid, and Careers CTA.
+   Security: All dynamic text set via textContent only.
    ────────────────────────────────────────────────────────────────────────── */
 
-window.renderHome = function (container) {
+window.renderHome = function(container) {
   const data = window.SEMI_DATA;
-
-  // Build page using secure DOM construction
-  // Security: No innerHTML used with user-controlled data
   const frag = document.createDocumentFragment();
 
   /* ── HERO ────────────────────────────────────────────────────────────── */
   const hero = document.createElement('section');
   hero.className = 'hero-section';
-  hero.setAttribute('aria-label', 'Hero section');
+  hero.setAttribute('aria-label', 'Platform overview');
 
-  // Canvas wafer bg
-  const canvasEl = document.createElement('canvas');
-  canvasEl.id = 'wafer-canvas';
-  canvasEl.setAttribute('aria-hidden', 'true');
-  hero.appendChild(canvasEl);
-
-  // Particles
-  for (let i = 0; i < 20; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.setAttribute('aria-hidden', 'true');
-    const size = Math.random() * 3 + 1;
-    p.style.cssText = `
-      width:${size}px; height:${size}px;
-      left:${Math.random() * 100}%;
-      background:${Math.random() > 0.5 ? 'rgba(255,255,255,0.4)' : 'rgba(200,200,200,0.2)'};
-      animation-duration:${8 + Math.random() * 12}s;
-      animation-delay:${Math.random() * 8}s;
-    `;
-    hero.appendChild(p);
-  }
+  const heroContainer = document.createElement('div');
+  heroContainer.className = 'container';
 
   const heroInner = document.createElement('div');
-  heroInner.className = 'container';
-  heroInner.style.position = 'relative';
-  heroInner.style.zIndex = '1';
-
-  // Recruitment banner tag
-  const recruitTag = document.createElement('a');
-  recruitTag.href = '#/team';
-  recruitTag.className = 'hero-recruit-badge anim-fade-up';
-  recruitTag.style.cssText = 'display:inline-flex; align-items:center; gap:0.6rem; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18); border-radius:999px; padding:0.45rem 1.15rem; margin-bottom:1.5rem; text-decoration:none; color:#ffffff; font-size:0.78rem; font-family:var(--mono); letter-spacing:0.04em; transition:all 0.3s ease; box-shadow:0 0 20px rgba(255,255,255,0.05);';
-  recruitTag.innerHTML = '<span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 10px #22c55e;"></span><span>We\'re Recruiting: Join Team ELCHIP &amp; Register &rarr;</span>';
-  recruitTag.addEventListener('mouseenter', () => {
-    recruitTag.style.background = 'rgba(255,255,255,0.12)';
-    recruitTag.style.borderColor = 'rgba(255,255,255,0.4)';
-    recruitTag.style.transform = 'translateY(-2px)';
-  });
-  recruitTag.addEventListener('mouseleave', () => {
-    recruitTag.style.background = 'rgba(255,255,255,0.06)';
-    recruitTag.style.borderColor = 'rgba(255,255,255,0.18)';
-    recruitTag.style.transform = 'translateY(0)';
-  });
+  heroInner.className = 'hero-inner';
 
   const h1 = document.createElement('h1');
-  h1.className = 'hero-title anim-fade-up-d1';
-  h1.textContent = 'Deep Dive into Semiconductor Manufacturing';
+  h1.className = 'hero-title';
+  h1.textContent = 'Semiconductor manufacturing and inspection reference';
 
   const heroSub = document.createElement('p');
-  heroSub.className = 'hero-sub anim-fade-up-d2';
-  heroSub.style.cssText = 'font-size:clamp(1rem,2vw,1.15rem); color:rgba(255,255,255,0.72); max-width:640px; margin:1rem auto 2.25rem; line-height:1.7;';
-  heroSub.textContent = 'Explore 13 nanoscale fabrication phases, equipment inspection physics, and global foundries — engineered for students, researchers, and builders.';
+  heroSub.className = 'hero-sub';
+  heroSub.textContent = 'Technical documentation covering the 13 phases of integrated circuit fabrication, cleanroom metrology instruments, and global semiconductor equipment suppliers.';
 
   const cta = document.createElement('div');
-  cta.className = 'hero-cta anim-fade-up-d3';
-  cta.style.cssText = 'display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; align-items:center;';
+  cta.className = 'hero-cta';
 
-  // 1 Clear Call to Action (Checklist Item 20)
-  const btnExplore = document.createElement('a');
-  btnExplore.className = 'btn btn-primary btn-hero-explore';
-  btnExplore.href = '#/process-flow';
-  btnExplore.setAttribute('aria-label', 'Explore manufacturing process');
-  btnExplore.style.cssText = 'padding:0.95rem 1.8rem; font-size:0.9rem; font-weight:700; box-shadow:0 0 30px rgba(255,255,255,0.25);';
-  btnExplore.textContent = 'Explore Process Flow';
-  
-  // Arrow icon SVG
-  const arrowSvg = new DOMParser().parseFromString(
-    '<svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    'image/svg+xml'
-  );
-  btnExplore.appendChild(document.importNode(arrowSvg.documentElement, true));
-  cta.appendChild(btnExplore);
+  const btnProcess = document.createElement('a');
+  btnProcess.className = 'btn btn-primary';
+  btnProcess.href = '#/process-flow';
+  btnProcess.textContent = 'Explore manufacturing process';
 
-  const btnTeam = document.createElement('a');
-  btnTeam.className = 'btn btn-ghost';
-  btnTeam.href = '#/team';
-  btnTeam.setAttribute('aria-label', 'Join Team ELCHIP');
-  btnTeam.style.cssText = 'padding:0.95rem 1.5rem; font-size:0.9rem; border-color:rgba(255,255,255,0.3);';
-  btnTeam.textContent = 'Join Team ELCHIP';
-  cta.appendChild(btnTeam);
+  const btnTools = document.createElement('a');
+  btnTools.className = 'btn btn-secondary';
+  btnTools.href = '#/tools';
+  btnTools.textContent = 'View inspection tools';
 
-  const btnCompanies = document.createElement('a');
-  btnCompanies.className = 'btn btn-ghost btn-hero-companies';
-  btnCompanies.href = '#/companies';
-  btnCompanies.setAttribute('aria-label', 'View companies');
-  btnCompanies.textContent = 'Foundries';
-  cta.appendChild(btnCompanies);
-
-  heroInner.append(recruitTag, h1, heroSub, cta);
-  hero.appendChild(heroInner);
-
+  cta.append(btnProcess, btnTools);
+  heroInner.append(h1, heroSub, cta);
+  heroContainer.appendChild(heroInner);
+  hero.appendChild(heroContainer);
   frag.appendChild(hero);
 
-  /* ── PROCESS FLOW SECTION ──────────────────────────────────────────── */
+  /* ── 13-STEP MANUFACTURING PROCESS ───────────────────────────────────── */
   const processSection = document.createElement('section');
   processSection.id = 'process-flow';
-  processSection.className = 'page-enter';
+  processSection.className = 'section';
 
-  const procInner = document.createElement('div');
-  procInner.className = 'container';
+  const procContainer = document.createElement('div');
+  procContainer.className = 'container';
 
+  const procHeader = document.createElement('div');
+  procHeader.className = 'section-header';
 
+  const procHeaderText = document.createElement('div');
   const procTitle = document.createElement('h2');
   procTitle.className = 'section-title';
-  procTitle.textContent = 'Manufacturing Process Flow';
+  procTitle.textContent = 'Manufacturing process';
 
-  const procDivider = document.createElement('div');
-  procDivider.className = 'section-divider';
+  const procDesc = document.createElement('p');
+  procDesc.className = 'section-desc';
+  procDesc.textContent = 'Modern integrated circuit fabrication spans 13 core process modules, from raw silicon crystal growth to final package reliability qualification.';
 
-  const procSub = document.createElement('p');
-  procSub.style.cssText = 'color:rgba(255,255,255,0.55); font-size:0.95rem; max-width:620px; line-height:1.75; margin-bottom:2.5rem;';
-  procSub.textContent = 'Modern semiconductor manufacturing requires 300–500 individual process steps across 13 major phases. Click any step to explore detailed technical content, inspection tools, and industry suppliers.';
+  procHeaderText.append(procTitle, procDesc);
+  procHeader.appendChild(procHeaderText);
 
-  const timeline = document.createElement('div');
-  timeline.className = 'process-timeline';
-  timeline.setAttribute('role', 'list');
+  const processGrid = document.createElement('div');
+  processGrid.className = 'process-grid';
+  processGrid.setAttribute('role', 'list');
 
-  data.steps.forEach((step, i) => {
+  (data.steps || []).forEach(step => {
     const card = document.createElement('a');
-    card.className = 'timeline-card';
+    card.className = 'process-card';
     card.href = '#/process/' + step.slug;
-    card.style.setProperty('--card-color', step.color);
     card.setAttribute('role', 'listitem');
-    card.setAttribute('aria-label', 'Step ' + step.stepNumber + ': ' + step.title);
-
-    // Animate with delay
-    card.style.animation = `fadeSlideUp 0.5s ${i * 0.05}s cubic-bezier(0.4,0,0.2,1) both`;
 
     const num = document.createElement('span');
-    num.className = 'timeline-card-num';
+    num.className = 'process-card-num';
     num.textContent = 'Step ' + step.stepNumber;
 
-    const title = document.createElement('div');
-    title.className = 'timeline-card-title';
+    const title = document.createElement('h3');
+    title.className = 'process-card-title';
     title.textContent = step.title;
 
-    const desc = document.createElement('div');
-    desc.className = 'timeline-card-desc';
+    const desc = document.createElement('p');
+    desc.className = 'process-card-desc';
     desc.textContent = step.shortDesc;
 
-    const arrow = document.createElement('div');
-    arrow.className = 'timeline-card-arrow';
-    arrow.setAttribute('aria-hidden', 'true');
-    // Use DOMParser for SVG to avoid innerHTML security concerns
-    const svgDoc = new DOMParser().parseFromString(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-      'image/svg+xml'
-    );
-    arrow.appendChild(document.importNode(svgDoc.documentElement, true));
+    const linkText = document.createElement('span');
+    linkText.className = 'process-card-link';
+    linkText.textContent = 'Read specification';
 
-    card.append(num, title, desc, arrow);
-    timeline.appendChild(card);
+    card.append(num, title, desc, linkText);
+    processGrid.appendChild(card);
   });
 
-  procInner.append(procTitle, procDivider, procSub, timeline);
-  processSection.appendChild(procInner);
+  procContainer.append(procHeader, processGrid);
+  processSection.appendChild(procContainer);
   frag.appendChild(processSection);
 
-  /* ── INSPECTION TOOLS PREVIEW ──────────────────────────────────────── */
+  /* ── INSPECTION EQUIPMENT ────────────────────────────────────────────── */
   const toolsSection = document.createElement('section');
-  toolsSection.style.borderTop = '1px solid rgba(255,255,255,0.06)';
+  toolsSection.className = 'section-gray';
 
-  const toolsInner = document.createElement('div');
-  toolsInner.className = 'container';
+  const toolsContainer = document.createElement('div');
+  toolsContainer.className = 'container';
 
-  const toolsLabel = document.createElement('span');
-  toolsLabel.className = 'section-label';
-  toolsLabel.textContent = 'Metrology & Quality Control';
+  const toolsHeader = document.createElement('div');
+  toolsHeader.className = 'section-header';
 
+  const toolsHeaderText = document.createElement('div');
   const toolsTitle = document.createElement('h2');
   toolsTitle.className = 'section-title';
-  toolsTitle.textContent = 'Inspection & Metrology Tools';
+  toolsTitle.textContent = 'Inspection and metrology equipment';
 
-  const toolsDivider = document.createElement('div');
-  toolsDivider.className = 'section-divider';
+  const toolsDesc = document.createElement('p');
+  toolsDesc.className = 'section-desc';
+  toolsDesc.textContent = 'Optical, electron-beam, scanning probe, and X-ray instruments used to measure critical dimensions and detect wafer defects.';
+
+  toolsHeaderText.append(toolsTitle, toolsDesc);
+
+  const toolsAllLink = document.createElement('a');
+  toolsAllLink.className = 'btn btn-secondary';
+  toolsAllLink.href = '#/tools';
+  toolsAllLink.textContent = 'All inspection tools';
+
+  toolsHeader.append(toolsHeaderText, toolsAllLink);
 
   const toolsGrid = document.createElement('div');
   toolsGrid.className = 'tools-grid';
 
-  data.tools.forEach(tool => {
+  (data.tools || []).forEach(tool => {
     const card = document.createElement('a');
     card.className = 'tool-card';
     card.href = '#/tool/' + tool.slug;
-    card.setAttribute('aria-label', tool.name + ' — ' + tool.fullName);
 
-    const icon = document.createElement('span');
-    icon.className = 'tool-card-icon';
-    icon.textContent = tool.icon;
+    if (tool.image) {
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'tool-card-img-wrap';
+      const img = document.createElement('img');
+      img.className = 'tool-card-img';
+      img.src = tool.image;
+      img.alt = `${tool.name} measurement diagram`;
+      img.loading = 'lazy';
+      imgWrap.appendChild(img);
+      card.appendChild(imgWrap);
+    }
 
-    const name = document.createElement('div');
+    const body = document.createElement('div');
+    body.className = 'tool-card-body';
+
+    const badge = document.createElement('span');
+    badge.className = 'tool-card-badge';
+    badge.textContent = tool.icon || 'Tool';
+
+    const name = document.createElement('h3');
     name.className = 'tool-card-name';
     name.textContent = tool.name;
 
-    const full = document.createElement('div');
-    full.className = 'tool-card-full';
-    full.textContent = tool.fullName;
+    const desc = document.createElement('p');
+    desc.className = 'tool-card-desc';
+    desc.textContent = tool.whatItIs;
 
-    const cat = document.createElement('div');
-    cat.className = 'tool-card-cat';
-    cat.textContent = tool.category;
-
-    const badge = document.createElement('span');
-    badge.className = 'badge badge-white';
-    badge.style.marginTop = '0.75rem';
-    badge.textContent = tool.category;
-
-    card.append(icon, name, full, badge);
+    body.append(badge, name, desc);
+    card.appendChild(body);
     toolsGrid.appendChild(card);
   });
 
-  toolsInner.append(toolsLabel, toolsTitle, toolsDivider, toolsGrid);
-  toolsSection.appendChild(toolsInner);
+  toolsContainer.append(toolsHeader, toolsGrid);
+  toolsSection.appendChild(toolsContainer);
   frag.appendChild(toolsSection);
 
-  /* ── COMPANIES PREVIEW ─────────────────────────────────────────────── */
+  /* ── COMPANIES GRID ──────────────────────────────────────────────────── */
   const coSection = document.createElement('section');
-  coSection.style.borderTop = '1px solid rgba(255,255,255,0.06)';
+  coSection.className = 'section';
 
-  const coInner = document.createElement('div');
-  coInner.className = 'container';
+  const coContainer = document.createElement('div');
+  coContainer.className = 'container';
 
-  const coLabel = document.createElement('span');
-  coLabel.className = 'section-label';
-  coLabel.textContent = 'Industry Ecosystem';
+  const coHeader = document.createElement('div');
+  coHeader.className = 'section-header';
 
+  const coHeaderText = document.createElement('div');
   const coTitle = document.createElement('h2');
   coTitle.className = 'section-title';
-  coTitle.textContent = 'Major Foundries & Equipment Suppliers';
+  coTitle.textContent = 'Industry foundries and equipment suppliers';
 
-  const coDivider = document.createElement('div');
-  coDivider.className = 'section-divider';
+  const coDesc = document.createElement('p');
+  coDesc.className = 'section-desc';
+  coDesc.textContent = 'Leading wafer foundries, integrated device manufacturers, and capital equipment vendors across the global supply chain.';
+
+  coHeaderText.append(coTitle, coDesc);
+
+  const coAllLink = document.createElement('a');
+  coAllLink.className = 'btn btn-secondary';
+  coAllLink.href = '#/companies';
+  coAllLink.textContent = 'View full directory';
+
+  coHeader.append(coHeaderText, coAllLink);
 
   const coGrid = document.createElement('div');
   coGrid.className = 'companies-grid';
 
-  const preview = [...data.companies.foundries.slice(0, 3), ...data.companies.equipment.slice(0, 3)];
-  preview.forEach(co => {
+  const previewCompanies = [
+    ...(data.companies?.foundries || []).slice(0, 3),
+    ...(data.companies?.equipment || []).slice(0, 3)
+  ];
+
+  previewCompanies.forEach(co => {
     const card = document.createElement('div');
-    card.className = 'company-card glass-card';
+    card.className = 'company-card';
 
     const header = document.createElement('div');
     header.className = 'company-card-header';
 
-    const flag = document.createElement('div');
-    flag.className = 'company-flag';
-    flag.textContent = co.flag;
+    const logoBox = document.createElement('div');
+    logoBox.className = 'company-logo-box';
+    logoBox.setAttribute('aria-hidden', 'true');
+    logoBox.textContent = co.name.slice(0, 2).toUpperCase();
 
     const info = document.createElement('div');
-    const coName = document.createElement('div');
+    const coName = document.createElement('h3');
     coName.className = 'company-card-name';
     coName.textContent = co.name;
-    const coFull = document.createElement('div');
-    coFull.className = 'company-card-full';
-    coFull.textContent = co.country + ' · ' + (co.marketCap || '');
-    info.append(coName, coFull);
-    header.append(flag, info);
+
+    const coMeta = document.createElement('div');
+    coMeta.className = 'company-card-meta';
+    coMeta.textContent = co.country;
+
+    info.append(coName, coMeta);
+    header.append(logoBox, info);
 
     const desc = document.createElement('p');
     desc.className = 'company-card-desc';
-    desc.textContent = co.description.substring(0, 120) + '…';
+    desc.textContent = co.specialization;
 
-    const spec = document.createElement('div');
-    spec.className = 'company-tags';
-    const sp = document.createElement('span');
-    sp.className = 'chip';
-    sp.textContent = co.specialization;
-    spec.appendChild(sp);
-
-    card.append(header, desc, spec);
+    card.append(header, desc);
     coGrid.appendChild(card);
   });
 
-  const coBtn = document.createElement('div');
-  coBtn.style.cssText = 'text-align:center; margin-top:2rem;';
-  const coLink = document.createElement('a');
-  coLink.className = 'btn btn-ghost';
-  coLink.href = '#/companies';
-  coLink.textContent = 'View All Companies →';
-  coBtn.appendChild(coLink);
-
-  coInner.append(coLabel, coTitle, coDivider, coGrid, coBtn);
-  coSection.appendChild(coInner);
+  coContainer.append(coHeader, coGrid);
+  coSection.appendChild(coContainer);
   frag.appendChild(coSection);
 
-  // ─── FOOTER ────────────────────────────────────────────────────────────
-  const footer = buildFooter();
-  frag.appendChild(footer);
+  /* ── CAREERS CALL TO ACTION ──────────────────────────────────────────── */
+  const careersSection = document.createElement('section');
+  careersSection.className = 'section-gray';
 
+  const careersContainer = document.createElement('div');
+  careersContainer.className = 'container';
+
+  const ctaBox = document.createElement('div');
+  ctaBox.className = 'careers-cta-box';
+
+  const ctaText = document.createElement('div');
+  const ctaTitle = document.createElement('h2');
+  ctaTitle.className = 'section-title';
+  ctaTitle.textContent = 'Careers at ELCHIP';
+
+  const ctaDesc = document.createElement('p');
+  ctaDesc.className = 'section-desc';
+  ctaDesc.textContent = 'Explore open engineering roles in wafer fabrication, metrology systems, plasma etch, and IC reliability testing.';
+
+  ctaText.append(ctaTitle, ctaDesc);
+
+  const ctaBtn = document.createElement('a');
+  ctaBtn.className = 'btn btn-primary';
+  ctaBtn.href = '#/careers';
+  ctaBtn.textContent = 'View open positions';
+
+  ctaBox.append(ctaText, ctaBtn);
+  careersContainer.appendChild(ctaBox);
+  careersSection.appendChild(careersContainer);
+  frag.appendChild(careersSection);
+
+  /* ── FOOTER ──────────────────────────────────────────────────────────── */
+  frag.appendChild(window._buildFooter());
   container.appendChild(frag);
-
-  // Initialize wafer canvas animation
-  requestAnimationFrame(() => {
-    window.initWaferCanvas('wafer-canvas');
-  });
 };
-
-function buildFooter() {
-  const footer = document.createElement('footer');
-  footer.className = 'footer-shell';
-  const inner = document.createElement('div');
-  inner.className = 'footer-inner container';
-
-  // Brand column
-  const brand = document.createElement('div');
-  brand.style.cssText = 'display:flex; flex-direction:column; gap:0.75rem; max-width:320px;';
-  const brandName = document.createElement('span');
-  brandName.className = 'footer-brand';
-  brandName.textContent = 'ELCHIP';
-  
-  const brandDesc = document.createElement('p');
-  brandDesc.style.cssText = 'font-size:0.85rem; color:rgba(255,255,255,0.65); line-height:1.6; margin:0;';
-  brandDesc.textContent = 'Open educational semiconductor engineering platform — exploring nanoscale IC fabrication, cleanroom metrology, and equipment physics.';
-  
-  const brandBadge = document.createElement('div');
-  brandBadge.style.cssText = 'display:inline-flex; align-items:center; gap:0.5rem; font-size:0.72rem; color:#86efac; font-family:var(--mono);';
-  brandBadge.innerHTML = '<span style="width:6px; height:6px; border-radius:50%; background:#22c55e;"></span> System Nominal &bull; Production v2.0';
-  
-  brand.append(brandName, brandDesc, brandBadge);
-
-  // Quick links
-  const links = document.createElement('div');
-  const linksHeading = document.createElement('span');
-  linksHeading.className = 'footer-heading';
-  linksHeading.textContent = 'Platform';
-  const linksList = document.createElement('ul');
-  linksList.className = 'footer-links';
-  [
-    ['Process Flow', '#/process-flow'],
-    ['Inspection Tools', '#/tools'],
-    ['Foundries & Companies', '#/companies'],
-    ["Let's Connect", '#/connect']
-  ].forEach(([text, href]) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = text;
-    li.appendChild(a);
-    linksList.appendChild(li);
-  });
-  links.append(linksHeading, linksList);
-
-  // Team & Recruitment column
-  const teamCol = document.createElement('div');
-  const teamHeading = document.createElement('span');
-  teamHeading.className = 'footer-heading';
-  teamHeading.textContent = 'Team ELCHIP';
-  const teamList = document.createElement('ul');
-  teamList.className = 'footer-links';
-  [
-    ['Join Team ELCHIP', '#/team'],
-    ['Member Portal & Badge', '#/team'],
-    ['Project Registration', '#/team'],
-  ].forEach(([text, href]) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = text;
-    li.appendChild(a);
-    teamList.appendChild(li);
-  });
-  teamCol.append(teamHeading, teamList);
-
-  // Legal & Trust column (Checklist Items 1 & 2)
-  const legalCol = document.createElement('div');
-  const legalHeading = document.createElement('span');
-  legalHeading.className = 'footer-heading';
-  legalHeading.textContent = 'Trust & Legal';
-  const legalList = document.createElement('ul');
-  legalList.className = 'footer-links';
-  [
-    ['Privacy Policy', '#/privacy'],
-    ['Terms & Conditions', '#/terms'],
-    ['Cookie Preferences', '#cookie-settings'],
-  ].forEach(([text, href]) => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = text;
-    if (href === '#cookie-settings') {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        if (typeof window.showCookieBanner === 'function') {
-          window.showCookieBanner();
-        }
-      });
-    }
-    li.appendChild(a);
-    legalList.appendChild(li);
-  });
-  legalCol.append(legalHeading, legalList);
-
-  inner.append(brand, links, teamCol, legalCol);
-
-  const bottom = document.createElement('div');
-  bottom.className = 'footer-bottom container';
-  const copy = document.createElement('span');
-  copy.textContent = '© 2026 ELCHIP — Open Semiconductor Education Platform';
-  const credit = document.createElement('span');
-  credit.textContent = 'Research Use Only • SSL Secured';
-  bottom.append(copy, credit);
-
-  footer.append(inner, bottom);
-  return footer;
-}
-
-window._buildFooter = buildFooter;
